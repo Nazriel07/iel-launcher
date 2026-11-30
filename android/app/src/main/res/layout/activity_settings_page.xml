@@ -28,7 +28,7 @@
             android:layout_gravity="center"
             android:textColor="@color/text"
             android:textSize="24sp"
-            android:textStyle="light" />
+            android:textStyle="normal" />
     </FrameLayout>
 
     <androidx.recyclerview.widget.RecyclerView

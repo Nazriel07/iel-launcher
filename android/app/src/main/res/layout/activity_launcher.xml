@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:textColor="@color/text"
         android:textSize="56sp"
-        android:textStyle="light"
+        android:textStyle="normal"
         android:letterSpacing="-0.04"
         android:layout_marginBottom="10dp" />
 

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Iel Launcher — Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <!-- Keterangan di luar layar -->
+    <div class="stage-info">
+      <div class="badge">PROTOTYPE</div>
+      <h1>Iel Launcher</h1>
+      <p>Home screen minimalis, daftar app alphabetis, notifikasi inline, dan gesture.</p>
+      <div class="hint-row">
+        <span>👆 Tap app = buka</span>
+        <span>⏱ Tap-tahan = menu</span>
+        <span>↕ Scroll = cari app</span>
+        <span>🔤 A–Z = jump cepat</span>
+        <span>⚙️ Geser bawah = settings</span>
+        <span>← Geser notif = hapus</span>
+        <span>↔ Geser app = favorit / hide</span>
+        <span>↑ Swipe atas = search</span>
+      </div>
+      <div class="controls">
+        <button id="btnRestart" class="ghost-btn">↺ Reset</button>
+        <button id="btnGuide" class="ghost-btn">? Panduan</button>
+      </div>
+    </div>
+
+    <!-- Bodi HP -->
+    <div class="phone" id="phone">
+      <div class="screen" id="screen">
+        <!-- Wallpaper -->
+        <div class="wallpaper" id="wallpaper"></div>
+        <div class="wallpaper-tint"></div>
+
+        <!-- Status bar -->
+        <div class="status-bar">
+          <span class="sb-time" id="sbTime">09:41</span>
+          <span class="sb-icons">
+            <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M12 21l-3-3h6l-3 3zm0-16c-4.4 0-8 3.6-8 8 0 2.9 1.5 5.4 3.8 6.8l1.5-1.5C7.8 16.6 6.8 14.4 6.8 12c0-2.9 2.3-5.2 5.2-5.2s5.2 2.3 5.2 5.2c0 2.4-1 4.6-2.5 6.3l1.5 1.5C18.5 16.4 20 13.9 20 11c0-4.4-3.6-8-8-8z"/></svg>
+            <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zM4.6 12.6l2 2c2.76-2.76 7.44-2.76 10.2 0l2-2C15.14 8.93 8.86 8.93 4.6 12.6z"/></svg>
+            <span class="battery-pct" id="batteryPct" style="display:none">79%</span>
+            <span class="battery"><span class="battery-fill"></span></span>
+          </span>
+        </div>
+
+        <!-- Konten launcher -->
+        <div class="launcher" id="launcher">
+          <div class="scroll-area" id="scrollArea">
+            <!-- Widget atas: tanggal + jam + search -->
+            <header class="top-widgets">
+              <div class="date-line" id="dateLine">Senin, 30 November</div>
+              <div class="clock-line"><span id="bigClock">09:41</span></div>
+              <button class="search-pill" id="searchTrigger">
+                <span>🔍</span><span>Cari aplikasi…</span>
+              </button>
+            </header>
+
+            <!-- Favorit -->
+            <section class="favorites-wrap" id="favoritesWrap">
+              <div class="section-label">FAVORIT</div>
+              <div class="favorites" id="favorites"></div>
+            </section>
+
+            <!-- Daftar app alphabetis -->
+            <section class="app-section">
+              <div class="section-label" id="listLabel">SEMUA APLIKASI</div>
+              <div class="app-list" id="appList"></div>
+              <div class="list-end">— akhir daftar —</div>
+            </section>
+
+            <!-- Widget bawah -->
+            <section class="widgets" id="widgets">
+              <div class="widget widget-music" id="musicWidget">
+                <div class="w-cover">🎵</div>
+                <div class="w-body">
+                  <div class="w-title" id="musicTitle">Midnight City</div>
+                  <div class="w-sub" id="musicArtist">M83</div>
+                  <div class="w-progress"><span id="musicProgress"></span></div>
+                </div>
+                <button class="w-play" id="musicPlay">▶</button>
+              </div>
+              <div class="widget widget-weather">
+                <div class="w-weather-icon" id="weatherIcon">⛅</div>
+                <div class="w-body">
+                  <div class="w-title" id="weatherTemp">29°</div>
+                  <div class="w-sub" id="weatherCity">Jakarta</div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Indeks alphabet A–Z (fixed di kanan) -->
+          <div class="alpha-index" id="alphaIndex"></div>
+
+          <!-- Dock bawah -->
+          <nav class="dock" id="dock"></nav>
+
+          <!-- Handle gesture settings (tarikn ke bawah) -->
+          <div class="gesture-handle" id="gestureHandle" title="Tarik ke bawah untuk pengaturan">
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Overlay: Search -->
+        <div class="overlay search-overlay" id="searchOverlay">
+          <div class="ov-header">
+            <button class="icon-btn" id="searchClose">←</button>
+            <input id="searchInput" type="text" placeholder="Cari aplikasi…" autocomplete="off" />
+          </div>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <!-- Overlay: Settings -->
+        <div class="overlay settings-overlay" id="settingsOverlay">
+          <div class="settings-container" id="settingsContainer"></div>
+        </div>
+
+        <!-- Overlay: App dibuka (simulasi) -->
+        <div class="overlay app-overlay" id="appOverlay">
+          <div class="opened-app">
+            <button class="icon-btn opened-back" id="appClose">← Kembali</button>
+            <div class="opened-icon" id="openedIcon"></div>
+            <h2 id="openedName">App</h2>
+            <p id="openedCategory">kategori</p>
+            <div class="opened-notif" id="openedNotif"></div>
+            <p class="opened-note">Ini simulasi. Di launcher sungguhan, tombol ini meluncurkan aplikasi via <code>PackageManager</code>.</p>
+          </div>
+        </div>
+
+        <!-- Overlay: Menu app saat long-press -->
+        <div class="overlay app-menu-overlay" id="appMenuOverlay">
+          <div class="menu-backdrop" data-close-menu></div>
+          <div class="menu-sheet" id="menuSheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+              <div class="sheet-app-icon" id="menuIcon"></div>
+              <div class="sheet-app-name" id="menuName">App</div>
+              <button class="icon-btn" id="menuInfo" title="Info aplikasi">ⓘ</button>
+            </div>
+            <div class="sheet-menu">
+              <button class="menu-item" id="menuFav">
+                <span class="mi-icon">⭐</span><span id="menuFavLabel">Edit Favorites</span><span class="mi-chevron">›</span>
+              </button>
+              <button class="menu-item" id="menuFolder">
+                <span class="mi-icon">📁</span><span>Add to Folder</span><span class="mi-chevron">›</span>
+              </button>
+              <button class="menu-item" id="menuUninstall">
+                <span class="mi-icon">🗑️</span><span>Uninstall</span>
+              </button>
+              <button class="menu-item" id="menuMore">
+                <span class="mi-icon">⋯</span><span>More</span><span class="mi-chevron" id="moreChevron">⌄</span>
+              </button>
+              <div class="sheet-submenu" id="menuMoreBody">
+                <button class="menu-item sub" id="menuHide">
+                  <span class="mi-icon">🙈</span><span id="menuHideLabel">Hide app</span>
+                </button>
+                <button class="menu-item sub" id="menuInfo2">
+                  <span class="mi-icon">ℹ️</span><span>App info</span>
+                </button>
+              </div>
+              <button class="menu-item" id="menuSettings">
+                <span class="mi-icon">⚙️</span><span>Iel Settings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+
+        <!-- Guide -->
+        <div class="overlay guide-overlay" id="guideOverlay">
+          <div class="guide-card">
+            <h2>Panduan Singkat</h2>
+            <ul>
+              <li><b>Scroll</b> daftar app untuk menjelajahi secara alphabetis.</li>
+              <li><b>Tap huruf</b> di pinggir kanan (A–Z) untuk lompat cepat.</li>
+              <li><b>Tap app</b> untuk membuka (simulasi).</li>
+              <li><b>Tap-tahan app</b> (~0,5 detik) untuk menu: Edit Favorites, Add to Folder, Uninstall, More (Hide/App info), dan Iel Settings.</li>
+              <li><b>Tap notifikasi</b> di bawah nama app untuk membacanya.</li>
+              <li><b>Geser notifikasi ke kiri</b> untuk menghapusnya.</li>
+              <li><b>Geser baris app ke kanan</b> untuk favorit, <b>ke kiri</b> untuk menyembunyikan.</li>
+              <li><b>Swipe ke atas</b> dari puncak daftar untuk membuka Search.</li>
+              <li><b>Tarik garis bawah</b> ke bawah atau tap ikon ⚙️ di dock untuk Settings.</li>
+              <li><b>Tap search pill</b> di atas untuk mencari app.</li>
+            </ul>
+            <button class="primary-btn" id="guideClose">Mengerti</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

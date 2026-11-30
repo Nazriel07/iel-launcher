@@ -1,0 +1,18 @@
+# Gradle / Android
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Sistem / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Web
+node_modules/
+npm-debug.log*

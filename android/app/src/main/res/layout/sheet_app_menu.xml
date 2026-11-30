@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FF1B1E25"
+    android:paddingStart="18dp"
+    android:paddingEnd="18dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="28dp">
+
+    <View
+        android:layout_width="38dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:background="#55FFFFFF" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="14dp">
+
+        <ImageView
+            android:id="@+id/menuIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/app_icon" />
+
+        <TextView
+            android:id="@+id/menuName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:textColor="@color/text"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/menuInfo"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:text="ⓘ"
+            android:textColor="@color/text"
+            android:background="@drawable/bg_pill"
+            android:padding="0dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/menuFav"
+        style="@style/MenuRow"
+        android:text="⭐  Edit Favorites" />
+
+    <TextView
+        android:id="@+id/menuFolder"
+        style="@style/MenuRow"
+        android:text="📁  Add to Folder" />
+
+    <TextView
+        android:id="@+id/menuUninstall"
+        style="@style/MenuRow"
+        android:text="🗑️  Uninstall" />
+
+    <TextView
+        android:id="@+id/menuMore"
+        style="@style/MenuRow"
+        android:text="⋯  More" />
+
+    <LinearLayout
+        android:id="@+id/menuMoreBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/menuHide"
+            style="@style/MenuRow"
+            android:text="🙈  Hide app" />
+
+        <TextView
+            android:id="@+id/menuInfo2"
+            style="@style/MenuRow"
+            android:text="ℹ️  App info" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/menuSettings"
+        style="@style/MenuRow"
+        android:text="⚙️  Iel Settings" />
+
+</LinearLayout>

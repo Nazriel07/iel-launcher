@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Iel Launcher</string>
+    <string name="search_hint">Cari aplikasi…</string>
+    <string name="favorites">FAVORIT</string>
+    <string name="all_apps">SEMUA APLIKASI</string>
+    <string name="settings">Pengaturan</string>
+    <string name="appearance">Tampilan</string>
+    <string name="behavior">Perilaku</string>
+    <string name="dark_theme">Tema gelap</string>
+    <string name="show_favorites">Tampilkan favorit</string>
+    <string name="show_alpha_index">Tampilkan indeks A–Z</string>
+    <string name="show_notifications">Tampilkan notifikasi inline</string>
+    <string name="notification_access">Aktifkan akses notifikasi</string>
+    <string name="reset">Reset pengaturan</string>
+    <string name="app_icon">Ikon aplikasi</string>
+</resources>

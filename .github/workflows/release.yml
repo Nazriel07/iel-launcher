@@ -30,10 +30,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradle 8.6.1
+      - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.6.1'
+          gradle-version: '8.7'
 
       - name: Build debug APK
         run: gradle -p android :app:assembleDebug --no-daemon --stacktrace

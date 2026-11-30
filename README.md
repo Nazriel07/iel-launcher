@@ -1,5 +1,7 @@
 # Iel Launcher
 
+![Iel Launcher icon](assets/iel-launcher-icon.png)
+
 Launcher home screen minimalis untuk Android, dibuat dalam dua bentuk:
 
 1. **`web/`** — prototype interaktif (HTML/CSS/JS murni), bisa langsung dibuka di browser.
@@ -113,6 +115,15 @@ android/app/src/main/
 | Folder expandable | ✅ | ⚠️ label chip saja |
 | Widget | ✅ (demo) | ❌ belum ada |
 | Build & jalankan | Langsung di browser | Butuh Android Studio |
+
+---
+
+## Logo / Icon
+
+- `assets/iel-launcher-icon.png` — icon utama 1024×1024 (dua kelopak biru di atas background gelap)
+- `web/favicon.svg` + `web/favicon.png` — favicon untuk prototype web
+- `android/app/src/main/res/mipmap-*/` — launcher icon untuk semua densitas ( tersedia juga versi bulat `ic_launcher_round.png`)
+- `android/app/src/main/res/drawable/ic_iel_logo.xml` — versi vektor untuk dipakai di UI (halaman Settings)
 
 ---
 

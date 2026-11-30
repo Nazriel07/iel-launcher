@@ -11,6 +11,11 @@ Launcher home screen minimalis untuk Android, dibuat dalam dua bentuk:
 
 ## 📲 Cara pasang di HP (Android)
 
+### Opsi 0 — Download langsung (paling gampang, tanpa nunggu CI)
+https://github.com/Nazriel07/iel-launcher/raw/main/downloads/iel-launcher-v1.0.0-debug.apk
+
+File APK juga tersimpan di folder `downloads/` di repo. Buka link itu di Chrome HP → download → install (izinkan *unknown sources*).
+
 ### Opsi 1 — Download APK dari tab Releases (paling gampang)
 1. Buka repo → tab **Releases** → pilih release terbaru (`v1.0.0`)
 2. Download **`iel-launcher-v1.0.0-debug.apk`** → tap untuk install

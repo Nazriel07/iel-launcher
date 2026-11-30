@@ -11,14 +11,26 @@ Launcher home screen minimalis untuk Android, dibuat dalam dua bentuk:
 
 ## 📲 Cara pasang di HP (Android)
 
-### Opsi 1 — Download APK dari GitHub Actions (paling gampang)
+### Opsi 1 — Download APK dari tab Releases (paling gampang)
+1. Buka repo → tab **Releases** → pilih release terbaru (`v1.0.0`)
+2. Download **`iel-launcher-v1.0.0-debug.apk`** → tap untuk install
+3. Release dibuat otomatis lewat workflow `.github/workflows/release.yml` saat ada tag `v*`
+
+Untuk bikin release baru:
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+Lalu tunggu workflow **Release APK** selesai di tab Actions.
+
+### Opsi 2 — Download APK dari GitHub Actions artifacts
 1. Buka repo → tab **Actions**
 2. Pilih workflow **Build APK** → klik run teratas (yang sudah hijau ✓)
 3. Di bawah *Artifacts*, download **`iel-launcher-debug`** (file .zip)
 4. Ekstrak di HP, dapat `app-debug.apk` → tap untuk install
 5. Kalau diminta, izinkan **Install from unknown sources / Install aplikasi dari sumber tidak dikenal**
 
-### Opsi 2 — Build sendiri pakai Android Studio
+### Opsi 3 — Build sendiri pakai Android Studio
 1. Buka folder `android/` di Android Studio (JDK 17, SDK 35)
 2. **Build → Build Bundle(s)/APK(s) → Build APK(s)**
 3. APK ada di `android/app/build/outputs/apk/debug/app-debug.apk`, lalu pindahkan ke HP dan install
